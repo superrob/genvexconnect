@@ -142,15 +142,15 @@ class GenvexConnectClimate(GenvexConnectEntityBase, ClimateEntity):
         self.genvexNabto.setSetpoint(GenvexNabtoSetpointKey.FAN_SPEED, speed)
 
     @property
-    def temperature_unit(self):
+    def native_temperature_unit(self):
         return UnitOfTemperature.CELSIUS
 
     @property
-    def current_temperature(self):
+    def native_current_temperature(self):
         return self.genvexNabto.getValue(self._extractAirKey)
 
     @property
-    def target_temperature(self):
+    def native_target_temperature(self):
         return self.genvexNabto.getValue(self._tempSetKey)
 
     @property

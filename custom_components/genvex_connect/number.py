@@ -19,7 +19,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.BYPASS_OPENOFFSET,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.BYPASS_TURNOFF):
@@ -28,18 +28,18 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.BYPASS_TURNOFF,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.BYPASS_FORCE_SPEED):
-        new_entities.append(GenvexConnectNumber(genvexNabto, GenvexNabtoSetpointKey.BYPASS_FORCE_SPEED, unitOfMessurement="%"))
+        new_entities.append(GenvexConnectNumber(genvexNabto, GenvexNabtoSetpointKey.BYPASS_FORCE_SPEED, unitOfMeasurement="%"))
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.BYPASS_FORCE_TEMP):
         new_entities.append(
             GenvexConnectNumber(
                 genvexNabto,
                 GenvexNabtoSetpointKey.BYPASS_FORCE_TEMP,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
     # Air supply level sliders
@@ -63,7 +63,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.BOOST_TIME):
         new_entities.append(
             GenvexConnectNumber(
-                genvexNabto, GenvexNabtoSetpointKey.BOOST_TIME, deviceClass=NumberDeviceClass.DURATION, unitOfMessurement="min"
+                genvexNabto, GenvexNabtoSetpointKey.BOOST_TIME, deviceClass=NumberDeviceClass.DURATION, unitOfMeasurement="min"
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.HOTWATER_TEMP):
@@ -72,7 +72,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.HOTWATER_TEMP,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.HOTWATER_BOOSTTEMP):
@@ -81,13 +81,13 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.HOTWATER_BOOSTTEMP,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.FILTER_DAYS_SETTING):
         new_entities.append(
             GenvexConnectNumber(
-                genvexNabto, GenvexNabtoSetpointKey.FILTER_DAYS_SETTING, deviceClass=NumberDeviceClass.DURATION, unitOfMessurement="d"
+                genvexNabto, GenvexNabtoSetpointKey.FILTER_DAYS_SETTING, deviceClass=NumberDeviceClass.DURATION, unitOfMeasurement="d"
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.FILTER_MONTHS_SETTING):
@@ -99,7 +99,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.SUPPLYAIR_MIN_TEMP_SUMMER,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.SUPPLYAIR_MAX_TEMP_SUMMER):
@@ -108,7 +108,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.SUPPLYAIR_MAX_TEMP_SUMMER,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
 
@@ -123,7 +123,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.CENTRALHEAT_SUPPLY_MIN,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.CENTRALHEAT_SUPPLY_MAX):
@@ -132,14 +132,14 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.CENTRALHEAT_SUPPLY_MAX,
                 deviceClass=NumberDeviceClass.TEMPERATURE,
-                unitOfMessurement=UnitOfTemperature.CELSIUS,
+                unitOfMeasurement=UnitOfTemperature.CELSIUS,
             )
         )
 
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.CTS400_HUMIDITY_LOW_LEVEL):
         new_entities.append(
             GenvexConnectNumber(
-                genvexNabto, GenvexNabtoSetpointKey.CTS400_HUMIDITY_LOW_LEVEL, deviceClass=NumberDeviceClass.HUMIDITY, unitOfMessurement="%"
+                genvexNabto, GenvexNabtoSetpointKey.CTS400_HUMIDITY_LOW_LEVEL, deviceClass=NumberDeviceClass.HUMIDITY, unitOfMeasurement="%"
             )
         )
     if genvexNabto.providesValue(GenvexNabtoSetpointKey.CTS400_HUMIDITY_HIGH_MAX_TIME):
@@ -148,7 +148,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
                 genvexNabto,
                 GenvexNabtoSetpointKey.CTS400_HUMIDITY_HIGH_MAX_TIME,
                 deviceClass=NumberDeviceClass.DURATION,
-                unitOfMessurement="min",
+                unitOfMeasurement="min",
             )
         )
 
@@ -162,14 +162,14 @@ class GenvexConnectNumber(GenvexConnectEntityBase, NumberEntity):
         valueKey,
         defaultEnabled=True,
         deviceClass: NumberDeviceClass | bool = False,
-        unitOfMessurement: UnitOfTemperature | str | bool = False,
+        unitOfMeasurement: UnitOfTemperature | str | bool = False,
     ):
         super().__init__(genvexNabto, valueKey, valueKey)
         self._valueKey = valueKey
         if deviceClass:
             self._attr_device_class = deviceClass
-        if unitOfMessurement is not False:
-            self._attr_unit_of_measurement = unitOfMessurement
+        if unitOfMeasurement is not False:
+            self._attr_native_unit_of_measurement = unitOfMeasurement
         self._attr_native_min_value = genvexNabto.getSetpointMinValue(valueKey)
         self._attr_native_max_value = genvexNabto.getSetpointMaxValue(valueKey)
         self._attr_native_step = genvexNabto.getSetpointStep(valueKey)
@@ -190,7 +190,7 @@ class GenvexConnectNumberSetpointTemperature(GenvexConnectEntityBase, NumberEnti
         super().__init__(genvexNabto, f"{valueKey}_slider", valueKey)
         self._valueKey = valueKey
         self._attr_device_class = NumberDeviceClass.TEMPERATURE
-        self._attr_unit_of_measurement = UnitOfTemperature.CELSIUS
+        self._attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
         self._attr_native_min_value = genvexNabto.getSetpointMinValue(valueKey)
         self._attr_native_max_value = genvexNabto.getSetpointMaxValue(valueKey)
         self._attr_native_step = genvexNabto.getSetpointStep(valueKey)
